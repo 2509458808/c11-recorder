@@ -1,0 +1,30 @@
+services:
+  recorder:
+    build:
+      context: ..
+      dockerfile: server/Dockerfile
+    restart: unless-stopped
+    command: ["python", "-m", "server.main", "--host", "0.0.0.0", "--port", "8080", "--trust-proxy"]
+    environment:
+      ACCOUNTS_FILE: /opt/recorder/accounts/accounts.json
+    volumes:
+      - ${ACCOUNTS_DIR:-./accounts}:/opt/recorder/accounts:ro
+    group_add:
+      - "${ACCOUNTS_GID:-65534}"
+    mem_limit: 512m
+    pids_limit: 64
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      RECORDER_DOMAIN: ${RECORDER_DOMAIN:?set RECORDER_DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+volumes:
+  caddy_data:
+  caddy_config:

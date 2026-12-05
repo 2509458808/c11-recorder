@@ -1,0 +1,4 @@
+# Server runtime uses only Python's standard library.
+# These packages are needed for APK content validation.
+androguard>=4.1,<5
+loguru>=0.7,<1

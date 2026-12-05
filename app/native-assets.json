@@ -1,0 +1,10 @@
+{
+  "lib/arm64-v8a/libkakanative.so": "24aa934703b4f5f2b9cb4cd10f51a9839dcb994b0ecc96973ef8761d173c8371",
+  "assets/bin/xp_capture": "8ac709ce9b889e7f93f39519a695c66f0f65bb4022f9b2abf9c8f5c403239e5d",
+  "assets/bin/cam_probe": "447783284310056b5c1b28ab0cd077c2f3be1faa465f32b68db62ebd0fb76512",
+  "assets/bin/libais_client.so": "84ce32d2b5f884afcd354ff8109e776ce450f1b6868d75dc71f88db4efdef91e",
+  "assets/bin/libmmosal_proprietary.so": "e6c7cb5cd8b8c6d9755907aead01f8717d37d64eed48e4fd2ebb9fb20902e139",
+  "assets/bin/libuhab.so": "ca7816aa80efdf252baf8bbcddb0411d7297f03878afe6559acced8162b1738c",
+  "assets/models/yolox_s.ncnn.bin": "ec5158896a10984ab956f8819f09f1fc1c35e172faf9bdd92948869a8c5c5d94",
+  "assets/models/yolox_s.ncnn.param": "55b08a65fb6503cd2cd503842a4fbb2d2c5d92fbe241dd9f24509b2b19def765"
+}

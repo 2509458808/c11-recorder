@@ -1,0 +1,17 @@
+services:
+  recorder:
+    build:
+      context: ..
+      dockerfile: server/Dockerfile
+    command: ["python", "-m", "server.main", "--host", "0.0.0.0", "--port", "8080", "--http"]
+    restart: unless-stopped
+    ports:
+      - "${RECORDER_PORT:-8080}:8080"
+    environment:
+      ACCOUNTS_FILE: /opt/recorder/accounts/accounts.json
+    volumes:
+      - ${ACCOUNTS_DIR:-./accounts}:/opt/recorder/accounts:ro
+    group_add:
+      - "${ACCOUNTS_GID:-65534}"
+    mem_limit: 512m
+    pids_limit: 64

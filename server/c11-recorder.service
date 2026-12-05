@@ -1,0 +1,18 @@
+[Unit]
+Description=C11 Personal Recorder HTTP Server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+SupplementaryGroups=c11-recorder
+WorkingDirectory=/opt/c11
+EnvironmentFile=/opt/c11/server/.env
+ExecStart=/usr/bin/python3 -m server.main --host 0.0.0.0 --port 8080 --http
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=multi-user.target

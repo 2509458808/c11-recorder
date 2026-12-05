@@ -1,0 +1,38 @@
+# Build output and downloaded tools
+/build/
+/dist/
+/tools/android/
+*.apk
+*.zip
+*.log
+__pycache__/
+*.py[cod]
+.venv/
+
+# Private deployment and signing data
+/private/
+/accounts/
+/server/accounts/
+/server/data/
+**/accounts.json
+.env
+.env.*
+!**/.env.example
+*.p12
+*.jks
+*.keystore
+*.pem
+*.key
+
+# Native dependencies supplied locally, not licensed by this repository
+/app/assets/
+/app/lib/
+
+# Internal development artifacts
+/analysis/
+/docs/superpowers/
+/progress.md
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

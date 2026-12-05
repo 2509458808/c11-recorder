@@ -1,0 +1,7 @@
+{$RECORDER_DOMAIN} {
+    @bounded not path /api/publish
+    request_body @bounded {
+        max_size 1MB
+    }
+    reverse_proxy recorder:8080
+}
